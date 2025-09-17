@@ -1,0 +1,13 @@
+{
+  "name": "js-cookie-tests",
+  "module": "index.ts",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "wrangler": "^4.37.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "private": true,
+  "type": "module"
+}
