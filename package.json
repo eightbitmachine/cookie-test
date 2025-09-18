@@ -2,6 +2,7 @@
   "name": "js-cookie-tests",
   "module": "index.ts",
   "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250917.0",
     "@types/bun": "latest",
     "wrangler": "^4.37.1"
   },
