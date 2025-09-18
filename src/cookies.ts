@@ -4,6 +4,7 @@ type CookieSpec = {
   httpOnly: "HttpOnly" | "";
   secure: "Secure" | "";
   sameSite: "None" | "Lax" | "Strict";
+  path: string;
 };
 
 export const createCookies = () => {
@@ -23,6 +24,7 @@ export const createCookies = () => {
             value: sameSiteOption,
             httpOnly: httpOnlyOption,
             secure: secureOption,
+            path: "/"
           };
         });
       });
