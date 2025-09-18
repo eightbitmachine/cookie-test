@@ -3,12 +3,12 @@ type CookieSpec = {
   value: string;
   httpOnly: "HttpOnly" | "";
   secure: "Secure" | "";
-  sameSite: "None" | "Lax" | "Strict";
+  sameSite: "" | "None" | "Lax" | "Strict";
   path: string;
 };
 
 export const createCookies = () => {
-  const sameSiteOptions: CookieSpec["sameSite"][] = ["None", "Lax", "Strict"];
+  const sameSiteOptions: CookieSpec["sameSite"][] = ["", "None", "Lax", "Strict"];
   const secureOptions: CookieSpec["secure"][] = ["", "Secure"];
   const httpOnlyOptions: CookieSpec["httpOnly"][] = ["", "HttpOnly"];
 
@@ -17,7 +17,7 @@ export const createCookies = () => {
       const cookie = { sameSite: sameSiteOption };
       const cookieCombos = secureOptions.flatMap((secureOption) => {
         return httpOnlyOptions.map((httpOnlyOption) => {
-          const cookieName = `c_${sameSiteOption}${httpOnlyOption}${secureOption}`;
+          const cookieName = `${(sameSiteOption == "") ? "ImplicictLax": sameSiteOption}${httpOnlyOption}${secureOption}`;
           return {
             ...cookie,
             name: cookieName,

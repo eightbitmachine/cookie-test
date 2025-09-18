@@ -1,5 +1,13 @@
 {
   "name": "cookie-worker",
   "main": "src/index.ts",
-  "compatibility_date": "2025-09-17"
+  "compatibility_date": "2025-09-17",
+  "assets": {
+    "directory": "./static",
+    "binding": "ASSETS",
+    "run_worker_first": ["/cookies"]
+  },
+  "routes": [
+    { "pattern": "cookie-test.eightbitmachine.com", "custom_domain": true }
+  ]
 }
