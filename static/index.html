@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Cookie Issue in Firefox</title>
+
+    <script>
+      const cookieNames = () => {
+        return document.cookie.split(";").map((c) => c.trim().split("=")[0]);
+      };
+
+      const fetchCookiesNative = (formData) => {
+        const status = formData.get("status");
+        fetch("/cookies", { method: "post", body: formData })
+          .then((response) => {
+            if (response.status == 200) {
+              console.log(
+                `Native fetch requested cookies with Status Code ${status}`,
+              );
+              const cookies = cookieNames();
+              console.log(cookies, cookies.length);
+            }
+          })
+          .catch((r) => {
+            console.log(`Native fetch failed with ${status}`);
+            console.log(r);
+          });
+      };
+
+      /**
+       *
+       * @return (f: () => {}) => (e: Event<HTMLFormElement>)
+       */
+      const handleEventWith = (f) => {
+        return (e) => {
+          e.preventDefault();
+          f(new FormData(document.getElementById("cookie-form")));
+        };
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        document
+          .getElementById("fetch-native")
+          .addEventListener("click", handleEventWith(fetchCookiesNative));
+      });
+    </script>
+  </head>
+
+  <body>
+    <form id="cookie-form" action="/cookies" method="post">
+      <div>
+        <label for="status">HTTP Status Code</label>
+        <input type="text" name="status" id="status" value="302" />
+      </div>
+      <div>
+        <label for="status">HTTP Location</label>
+        <input type="text" name="location" id="location" value="/" />
+      </div>
+      <div>
+        <button
+          id="fetch-native"
+          type="submit"
+          value="Fetch Cookies with fetch"
+        >
+          Fetch Cookies with native fetch
+        </button>
+      </div>
+    </form>
+  </body>
+</html>
